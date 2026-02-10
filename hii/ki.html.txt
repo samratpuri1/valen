@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Valentine 💘</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: floatUp 8s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.container {
+  z-index: 10;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #b3005e;
+  margin-bottom: 25px;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+button {
+  font-size: 1.1rem;
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+}
+
+#yesBtn {
+  background: #ff2e63;
+  color: white;
+}
+
+#noBtn {
+  background: #444;
+  color: white;
+  position: relative;
+}
+
+/* After YES */
+#result {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+}
+
+#result p {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #b3005e;
+  margin: 15px 0;
+}
+
+.photos {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.photos img {
+  width: 180px;
+  border-radius: 20px;
+  animation: floatPhoto 4s ease-in-out infinite;
+}
+
+@keyframes floatPhoto {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+  <h1>SANGITA (SANU)<br>WILL YOU BE MY VALENTINE ? 💘</h1>
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😜</button>
+  </div>
+</div>
+
+<div class="container" id="result">
+  <p>Malai tha thiyo tmle maya garxau budi 💕</p>
+  <div class="photos">
+    <img src="9830eaacd316922df979cc174e0dd180_0.jpeg" />
+    <img src="1769276969040.jpg" />
+    <img src="IMG_20260123_193449_324.jpg" />
+  </div>
+</div>
+
+<script>
+// Hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerText = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 300);
+
+// NO button escape
+const noBtn = document.getElementById("noBtn");
+function moveNo() {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = translate(${x}px, ${y}px);
+}
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+// YES click
+document.getElementById("yesBtn").onclick = () => {
+  document.getElementById("main").style.display = "none";
+  document.getElementById("result").style.display = "flex";
+};
+</script>
+
+</body>
+</html>
